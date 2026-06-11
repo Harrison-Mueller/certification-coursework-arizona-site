@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF8">
+        <link rel="stylesheet" href="Style.css">
+        <title>Mailing List</title>
+    </head>
+    <body>
+        <header>
+            <div style="height: 100px;">
+                <img src="images/arizona.png" alt="Image of Arizona" style="float: left; height: 100%">
+                <h1>Arizona</h1>
+                <span><em>"Ditat Deus" (God Enriches)</em></span>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="Phoenix.html" class="odd">Phoenix</a>
+                <a href="Scottsdale.html">Scottsdale</a>
+                <a href="Tucson.html" class="odd">Tucson</a>
+                <a href="#">Mailing List</a>
+            </nav>
+        </header>
+        <section>
+            <h1>Sign up for emails!</h1>
+            <form onsubmit="return validateForm()">
+                <p>
+                  <label for="firstname">First Name:</label>
+                  <input type="text" name="firstname" id="firstname">
+                </p>
+                <p>
+                  <label for="lastname">Last Name:</label>
+                  <input type="text" name="lastname" id="lastname">
+                </p>
+                <p>
+                    <label for="email">Email Address:</label>
+                    <input type="email" name="email" id="email">
+                </p>
+                <p>
+                    <label for="emailconfirm">Confirm Email Address:</label>
+                    <input type="email" name="emailconfirm" id="emailconfirm"><span style="color: red;" id="fail" hidden="false">  Doesn't match!</span>
+                </p>
+                <p>
+                    <label for="question">Enter a question:</label>
+                    <input type="text" name="question" id="question">
+                </p>
+                <input type="submit" value="Submit">
+                <br>
+                <br>
+                <script>
+                    function validateForm() {
+                        let email1 = document.getElementById("email").value;
+                        let email2 = document.getElementById("emailconfirm").value;
+                        if(email1 === email2 && email1 != "") {
+                            document.getElementById("fail").hidden  = true;
+                            alert("Email submitted successfully!");
+                            return true;
+                        } else {
+                            document.getElementById("fail").hidden  = false;
+                            alert("Emails don't match!");
+                            return false;
+                        }
+                    }
+                </script>
+              </form>
+        </section> 
+    </body>
+</html>
